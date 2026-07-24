@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NorthPeak Digital — Premium Web Development & Digital Growth Engineering Agency.">
+  <title>NorthPeak Digital | Digital Growth Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Swap display for zero render blocking (Task B optimization) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">NorthPeak<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav-menu">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#contact" class="btn btn-primary nav-btn">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="badge">Next-Gen Digital Agency</span>
+          <h1 class="hero-title">We build high-converting web products that scale.</h1>
+          <p class="hero-description">
+            NorthPeak Digital crafts bespoke, performance-first web platforms and conversion systems designed to turn traffic into sustainable business revenue.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Start Your Project</a>
+            <a href="#results" class="btn btn-secondary">Explore Our Results</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION (Grid of 6) -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">Expertise</span>
+          <h2>Our Core Capabilities</h2>
+          <p>End-to-end solutions designed for modern ambitious brands.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon-wrapper">💻</div>
+            <h3>Custom Web Apps</h3>
+            <p>Fast, scalable web platforms engineered with semantic code and modern reactive architecture.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">🎨</div>
+            <h3>UI/UX & Product Design</h3>
+            <p>Intuitive user experience journeys paired with high-polish glassmorphic and accessible UI design.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">⚡</div>
+            <h3>Performance Optimization</h3>
+            <p>Auditing and refactoring codebases to guarantee sub-second load times and 90+ Lighthouse scores.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">📈</div>
+            <h3>Conversion Rate Optimization</h3>
+            <p>Data-backed landing page layouts structured to maximize user retention and lead form completions.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">🛍️</div>
+            <h3>Custom E-Commerce</h3>
+            <p>Headless and tailored checkout experiences tailored for high-volume transactions and seamless checkout.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">🔍</div>
+            <h3>SEO & Technical Audits</h3>
+            <p>Structural search optimization prioritizing site speed, structured markup, and organic visibility.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS / TESTIMONIALS SECTION -->
+    <section class="results" id="results">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">Impact</span>
+          <h2>Proven Client Results</h2>
+          <p>Don't take our word for it — see the metrics behind our builds.</p>
+        </div>
+
+        <div class="stats-banner">
+          <div class="stat-item">
+            <span class="stat-number">240%</span>
+            <span class="stat-label">Avg. Conversion Increase</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">&lt; 0.8s</span>
+            <span class="stat-label">Average Page Load Time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Successful Deliveries</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <p>"NorthPeak overhauled our legacy portal into a high-speed web app. Our conversion rate jumped by 35% in month one."</p>
+            <cite>
+              <strong>Aarav Sharma</strong>
+              <span>Founder, UpajMarket</span>
+            </cite>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p>"The code quality, performance speed, and attention to detail surpassed our expectations. Truly world-class engineers."</p>
+            <cite>
+              <strong>Ananya Verma</strong>
+              <span>Product Lead, HealX Tech</span>
+            </cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION (3 Tiers) -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">Investment</span>
+          <h2>Transparent Project Pricing</h2>
+          <p>Flexible engagement models tailored to your growth stage.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <div class="pricing-card">
+            <h3>Starter</h3>
+            <p class="price-description">Ideal for single landing pages & MVPs</p>
+            <div class="price">$1,499 <span>/ project</span></div>
+            <ul class="features-list">
+              <li>✓ Single Page High-Converting Site</li>
+              <li>✓ 100% Mobile Responsive</li>
+              <li>✓ Client-Side Form Validation</li>
+              <li>✓ Basic SEO Package</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Get Starter</a>
+          </div>
+
+          <!-- Tier 2 (Highlighted) -->
+          <div class="pricing-card highlighted">
+            <div class="popular-badge">Most Popular</div>
+            <h3>Growth</h3>
+            <p class="price-description">Full web redesign for growing companies</p>
+            <div class="price">$3,499 <span>/ project</span></div>
+            <ul class="features-list">
+              <li>✓ Multi-Page Web Platform</li>
+              <li>✓ Custom UI/UX Design & Animations</li>
+              <li>✓ Guaranteed 90+ Lighthouse Speed</li>
+              <li>✓ Advanced Form Integrations</li>
+              <li>✓ 30 Days Post-Launch Support</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Get Growth</a>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="pricing-card">
+            <h3>Enterprise</h3>
+            <p class="price-description">Complex web applications & custom builds</p>
+            <div class="price">$6,999+ <span>/ project</span></div>
+            <ul class="features-list">
+              <li>✓ Full Custom Web Application</li>
+              <li>✓ Dedicated Architecture & Tech Stack</li>
+              <li>✓ API & Backend Integrations</li>
+              <li>✓ Dedicated Project Manager</li>
+              <li>✓ Priority Ongoing SLA</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION (With Client-Side Validation) -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h2>Let's build something remarkable together.</h2>
+            <p>Ready to start your project? Fill out the form and our team will get back to you within 24 business hours.</p>
+            <div class="contact-meta">
+              <p>📍 Global / Remote-First Studio</p>
+              <p>✉️ hello@northpeakdigital.com</p>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g. Shreya Singh" required>
+              <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="name@company.com" required>
+              <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Interested In *</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service...</option>
+                <option value="web-dev">Custom Web Development</option>
+                <option value="ui-ux">UI/UX & Product Design</option>
+                <option value="performance">Performance & SEO Audit</option>
+                <option value="other">Other / Custom Request</option>
+              </select>
+              <span class="error-msg" id="serviceError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Brief *</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your project timeline and goals..." required></textarea>
+              <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+            <div id="formSuccess" class="form-success" style="display: none;">
+              🎉 Thank you! Your message has been sent successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MANDATORY FOOTER (Digital Heroes Verification Link) -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 NorthPeak Digital. All rights reserved.</p>
+      <!-- MANDATORY CREDIT LINE REQUIREMENT -->
+      <p class="verification-credit">
+        Built for Digital Heroes Training Task — <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NorthPeak Digital — Premium Web Development & Digital Growth Engineering Agency.">
+  <title>NorthPeak Digital | Digital Growth Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Swap display for zero render blocking (Task B optimization) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">NorthPeak<span>.</span></a>
+      <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav-menu">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#contact" class="btn btn-primary nav-btn">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="badge">Next-Gen Digital Agency</span>
+          <h1 class="hero-title">We build high-converting web products that scale.</h1>
+          <p class="hero-description">
+            NorthPeak Digital crafts bespoke, performance-first web platforms and conversion systems designed to turn traffic into sustainable business revenue.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Start Your Project</a>
+            <a href="#results" class="btn btn-secondary">Explore Our Results</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION (Grid of 6) -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">Expertise</span>
+          <h2>Our Core Capabilities</h2>
+          <p>End-to-end solutions designed for modern ambitious brands.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon-wrapper">💻</div>
+            <h3>Custom Web Apps</h3>
+            <p>Fast, scalable web platforms engineered with semantic code and modern reactive architecture.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">🎨</div>
+            <h3>UI/UX & Product Design</h3>
+            <p>Intuitive user experience journeys paired with high-polish glassmorphic and accessible UI design.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">⚡</div>
+            <h3>Performance Optimization</h3>
+            <p>Auditing and refactoring codebases to guarantee sub-second load times and 90+ Lighthouse scores.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">📈</div>
+            <h3>Conversion Rate Optimization</h3>
+            <p>Data-backed landing page layouts structured to maximize user retention and lead form completions.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">🛍️</div>
+            <h3>Custom E-Commerce</h3>
+            <p>Headless and tailored checkout experiences tailored for high-volume transactions and seamless checkout.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-wrapper">🔍</div>
+            <h3>SEO & Technical Audits</h3>
+            <p>Structural search optimization prioritizing site speed, structured markup, and organic visibility.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS / TESTIMONIALS SECTION -->
+    <section class="results" id="results">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">Impact</span>
+          <h2>Proven Client Results</h2>
+          <p>Don't take our word for it — see the metrics behind our builds.</p>
+        </div>
+
+        <div class="stats-banner">
+          <div class="stat-item">
+            <span class="stat-number">240%</span>
+            <span class="stat-label">Avg. Conversion Increase</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">&lt; 0.8s</span>
+            <span class="stat-label">Average Page Load Time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Successful Deliveries</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <p>"NorthPeak overhauled our legacy portal into a high-speed web app. Our conversion rate jumped by 35% in month one."</p>
+            <cite>
+              <strong>Aarav Sharma</strong>
+              <span>Founder, UpajMarket</span>
+            </cite>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p>"The code quality, performance speed, and attention to detail surpassed our expectations. Truly world-class engineers."</p>
+            <cite>
+              <strong>Ananya Verma</strong>
+              <span>Product Lead, HealX Tech</span>
+            </cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION (3 Tiers) -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">Investment</span>
+          <h2>Transparent Project Pricing</h2>
+          <p>Flexible engagement models tailored to your growth stage.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <div class="pricing-card">
+            <h3>Starter</h3>
+            <p class="price-description">Ideal for single landing pages & MVPs</p>
+            <div class="price">$1,499 <span>/ project</span></div>
+            <ul class="features-list">
+              <li>✓ Single Page High-Converting Site</li>
+              <li>✓ 100% Mobile Responsive</li>
+              <li>✓ Client-Side Form Validation</li>
+              <li>✓ Basic SEO Package</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Get Starter</a>
+          </div>
+
+          <!-- Tier 2 (Highlighted) -->
+          <div class="pricing-card highlighted">
+            <div class="popular-badge">Most Popular</div>
+            <h3>Growth</h3>
+            <p class="price-description">Full web redesign for growing companies</p>
+            <div class="price">$3,499 <span>/ project</span></div>
+            <ul class="features-list">
+              <li>✓ Multi-Page Web Platform</li>
+              <li>✓ Custom UI/UX Design & Animations</li>
+              <li>✓ Guaranteed 90+ Lighthouse Speed</li>
+              <li>✓ Advanced Form Integrations</li>
+              <li>✓ 30 Days Post-Launch Support</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Get Growth</a>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="pricing-card">
+            <h3>Enterprise</h3>
+            <p class="price-description">Complex web applications & custom builds</p>
+            <div class="price">$6,999+ <span>/ project</span></div>
+            <ul class="features-list">
+              <li>✓ Full Custom Web Application</li>
+              <li>✓ Dedicated Architecture & Tech Stack</li>
+              <li>✓ API & Backend Integrations</li>
+              <li>✓ Dedicated Project Manager</li>
+              <li>✓ Priority Ongoing SLA</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION (With Client-Side Validation) -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h2>Let's build something remarkable together.</h2>
+            <p>Ready to start your project? Fill out the form and our team will get back to you within 24 business hours.</p>
+            <div class="contact-meta">
+              <p>📍 Global / Remote-First Studio</p>
+              <p>✉️ hello@northpeakdigital.com</p>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g. Shreya Singh" required>
+              <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="name@company.com" required>
+              <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Interested In *</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service...</option>
+                <option value="web-dev">Custom Web Development</option>
+                <option value="ui-ux">UI/UX & Product Design</option>
+                <option value="performance">Performance & SEO Audit</option>
+                <option value="other">Other / Custom Request</option>
+              </select>
+              <span class="error-msg" id="serviceError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Brief *</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your project timeline and goals..." required></textarea>
+              <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+            <div id="formSuccess" class="form-success" style="display: none;">
+              🎉 Thank you! Your message has been sent successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MANDATORY FOOTER (Digital Heroes Verification Link) -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 NorthPeak Digital. All rights reserved.</p>
+      <!-- MANDATORY CREDIT LINE REQUIREMENT -->
+      <p class="verification-credit">
+        Built for Digital Heroes Training Task — <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
