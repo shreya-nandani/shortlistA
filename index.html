@@ -1,535 +1,388 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NorthPeak Digital — Premium Web Development & Digital Growth Engineering Agency.">
-  <title>NorthPeak Digital | Digital Growth Agency</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Google Fonts: Swap display for zero render blocking (Task B optimization) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NorthPeak Digital - Scaling ambitious startups through high-performance web development, modern UI/UX design, and SEO." />
+  <title>NorthPeak Digital | Growth & Web Engineering Agency</title>
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="#" class="logo">NorthPeak<span>.</span></a>
-      <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
-        <span class="hamburger"></span>
-      </button>
-      <nav class="nav-menu">
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#results" class="nav-link">Results</a>
-        <a href="#pricing" class="nav-link">Pricing</a>
-        <a href="#contact" class="btn btn-primary nav-btn">Get Started</a>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+      100% { transform: translateX(0); }
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-violet-500 selection:text-white">
+
+  <!-- NAVIGATION HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0F17]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logon) -->
+      <a href="#" class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-3 group">
+  <div class="p-2.5 rounded-xl bg-violet-950/60 border border-violet-500/30 text-violet-400 group-hover:scale-105 group-hover:border-violet-400/80 transition-all shadow-md">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Compass Outer Arc -->
+      <path d="M5 12a7 7 0 1 1 14 0" class="stroke-violet-500/50" />
+      <!-- Mountain Peak forming the Compass Needle -->
+      <path d="M3 20l6-9 4 5 5-8" class="stroke-violet-400" stroke-width="2.2" />
+      <!-- Ascending Growth Arrowhead -->
+      <path d="M15 8h3v3" class="stroke-violet-300" stroke-width="2" />
+      <!-- Base Compass Pivot -->
+      <circle cx="12" cy="16" r="1.5" class="fill-violet-400 stroke-none" />
+    </svg>
+  </div>
+  <span class="font-bold tracking-tight">North<span class="text-violet-400">Peak</span></span>
+</a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-violet-400 transition-colors">Services</a>
+        <a href="#results" class="hover:text-violet-400 transition-colors">Results</a>
+        <a href="#pricing" class="hover:text-violet-400 transition-colors">Pricing</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-xl bg-violet-600 text-white font-semibold hover:bg-violet-500 transition-all shadow-lg shadow-violet-600/25 active:scale-95">
+          Get Started
+        </a>
       </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-violet-500" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+        <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+      </button>
+
+    </div>
+
+    <!-- Mobile Collapsible Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800/80 bg-[#0B0F17]/95 backdrop-blur-lg px-4 pt-4 pb-6 space-y-3 transition-all duration-300">
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Services</a>
+      <a href="#results" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Results</a>
+      <a href="#pricing" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Pricing</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3.5 rounded-xl bg-violet-600 text-white font-semibold text-center hover:bg-violet-500 transition-all shadow-lg shadow-violet-600/25">
+        Get Started
+      </a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <span class="badge">Next-Gen Digital Agency</span>
-          <h1 class="hero-title">We build high-converting web products that scale.</h1>
-          <p class="hero-description">
-            NorthPeak Digital crafts bespoke, performance-first web platforms and conversion systems designed to turn traffic into sustainable business revenue.
-          </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Start Your Project</a>
-            <a href="#results" class="btn btn-secondary">Explore Our Results</a>
+  <main class="pt-20">
+    
+    <!-- 1. HERO SECTION WITH CANVAS "BUILDING" OVERLAY -->
+    <section id="hero" class="py-24 md:py-32 relative overflow-hidden">
+      
+      <!-- Interactive Grid "Building" Animated Canvas -->
+      <canvas id="hero-build-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0"></canvas>
+
+      <!-- Gradient Glow Backing -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/20 mb-8 backdrop-blur-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-400"></i>
+          Digital Growth & Web Engineering
+        </span>
+        
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mb-6 max-w-4xl mx-auto leading-[1.15]">
+          Grow Your Business with <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-400">Digital Marketing</span>
+        </h1>
+        
+        <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+          We help startups and fast-growing brands increase sales through targeted SEO, performance marketing, and high-converting web applications.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-violet-600 text-white font-bold hover:bg-violet-500 transition-all shadow-xl shadow-violet-600/25 flex items-center justify-center gap-2 group">
+            <span>Get Started</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <a href="#results" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900/80 backdrop-blur-md text-slate-300 font-semibold border border-slate-800 hover:bg-slate-800 hover:text-white transition-all text-center">
+            View Case Studies
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES SECTION -->
+    <section id="services" class="py-20 bg-slate-950/60 border-y border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Core Services</h2>
+          <p class="text-slate-400">Engineered for speed, brand clarity, and revenue expansion.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 card-hover hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center mb-6">
+              <i data-lucide="code-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Web Development</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Custom, lightning-fast web architecture optimized for high search rankings and smooth mobile conversions.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 card-hover hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center mb-6">
+              <i data-lucide="layout-template" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">UI/UX Design</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Clean visual layouts built around intuitive user journeys to reduce bounce rates and boost user retention.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 card-hover hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center mb-6">
+              <i data-lucide="line-chart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">SEO Optimization</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Technical audit and keyword strategy to help your brand rank #1 on Google for high-intent queries.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 card-hover hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center mb-6">
+              <i data-lucide="palette" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Branding</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Cohesive design identity, design tokens, logo assets, and style guides that establish market authority.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 card-hover hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center mb-6">
+              <i data-lucide="share-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Social Media Marketing</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Data-driven content strategy and community engagement across LinkedIn, Instagram, and Twitter/X.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 card-hover hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center mb-6">
+              <i data-lucide="target" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Performance Marketing</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Targeted paid campaign management across Meta Ads and Google Search focused strictly on positive ROAS.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES SECTION (Grid of 6) -->
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">Expertise</span>
-          <h2>Our Core Capabilities</h2>
-          <p>End-to-end solutions designed for modern ambitious brands.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="icon-wrapper">💻</div>
-            <h3>Custom Web Apps</h3>
-            <p>Fast, scalable web platforms engineered with semantic code and modern reactive architecture.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">🎨</div>
-            <h3>UI/UX & Product Design</h3>
-            <p>Intuitive user experience journeys paired with high-polish glassmorphic and accessible UI design.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">⚡</div>
-            <h3>Performance Optimization</h3>
-            <p>Auditing and refactoring codebases to guarantee sub-second load times and 90+ Lighthouse scores.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">📈</div>
-            <h3>Conversion Rate Optimization</h3>
-            <p>Data-backed landing page layouts structured to maximize user retention and lead form completions.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">🛍️</div>
-            <h3>Custom E-Commerce</h3>
-            <p>Headless and tailored checkout experiences tailored for high-volume transactions and seamless checkout.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">🔍</div>
-            <h3>SEO & Technical Audits</h3>
-            <p>Structural search optimization prioritizing site speed, structured markup, and organic visibility.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESULTS / TESTIMONIALS SECTION -->
-    <section class="results" id="results">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">Impact</span>
-          <h2>Proven Client Results</h2>
-          <p>Don't take our word for it — see the metrics behind our builds.</p>
-        </div>
-
-        <div class="stats-banner">
-          <div class="stat-item">
-            <span class="stat-number">240%</span>
-            <span class="stat-label">Avg. Conversion Increase</span>
+    <!-- RESULTS & TESTIMONIALS SECTION -->
+    <section id="results" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 rounded-2xl bg-violet-950/20 border border-violet-500/20 text-center mb-20 shadow-lg">
+          <div>
+            <p class="text-4xl lg:text-5xl font-extrabold text-violet-400 mb-2">500+</p>
+            <p class="text-xs font-bold text-slate-300 uppercase tracking-widest">Projects Shipped</p>
           </div>
-          <div class="stat-item">
-            <span class="stat-number">&lt; 0.8s</span>
-            <span class="stat-label">Average Page Load Time</span>
+          <div>
+            <p class="text-4xl lg:text-5xl font-extrabold text-violet-400 mb-2">98%</p>
+            <p class="text-xs font-bold text-slate-300 uppercase tracking-widest">Client Satisfaction</p>
           </div>
-          <div class="stat-item">
-            <span class="stat-number">50+</span>
-            <span class="stat-label">Successful Deliveries</span>
+          <div>
+            <p class="text-4xl lg:text-5xl font-extrabold text-violet-400 mb-2">₹10M+</p>
+            <p class="text-xs font-bold text-slate-300 uppercase tracking-widest">Revenue Generated</p>
           </div>
         </div>
 
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card">
-            <p>"NorthPeak overhauled our legacy portal into a high-speed web app. Our conversion rate jumped by 35% in month one."</p>
-            <cite>
-              <strong>Aarav Sharma</strong>
-              <span>Founder, UpajMarket</span>
-            </cite>
-          </blockquote>
-
-          <blockquote class="testimonial-card">
-            <p>"The code quality, performance speed, and attention to detail surpassed our expectations. Truly world-class engineers."</p>
-            <cite>
-              <strong>Ananya Verma</strong>
-              <span>Product Lead, HealX Tech</span>
-            </cite>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING SECTION (3 Tiers) -->
-    <section class="pricing" id="pricing">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">Investment</span>
-          <h2>Transparent Project Pricing</h2>
-          <p>Flexible engagement models tailored to your growth stage.</p>
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Client Feedback</h2>
+          <p class="text-slate-400">See what startup leaders say about working with NorthPeak.</p>
         </div>
 
-        <div class="pricing-grid">
-          <!-- Tier 1 -->
-          <div class="pricing-card">
-            <h3>Starter</h3>
-            <p class="price-description">Ideal for single landing pages & MVPs</p>
-            <div class="price">$1,499 <span>/ project</span></div>
-            <ul class="features-list">
-              <li>✓ Single Page High-Converting Site</li>
-              <li>✓ 100% Mobile Responsive</li>
-              <li>✓ Client-Side Form Validation</li>
-              <li>✓ Basic SEO Package</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary">Get Starter</a>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex text-amber-400 mb-4 gap-1">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"NorthPeak increased our qualified inbound leads by 300% in under 90 days. Their technical SEO execution is exceptional."</p>
+            </div>
+            <div class="border-t border-slate-800/80 pt-4">
+              <p class="font-bold text-white text-sm">Sarah Jenkins</p>
+              <p class="text-xs text-slate-500">Founder, Apex SaaS</p>
+            </div>
           </div>
 
-          <!-- Tier 2 (Highlighted) -->
-          <div class="pricing-card highlighted">
-            <div class="popular-badge">Most Popular</div>
-            <h3>Growth</h3>
-            <p class="price-description">Full web redesign for growing companies</p>
-            <div class="price">$3,499 <span>/ project</span></div>
-            <ul class="features-list">
-              <li>✓ Multi-Page Web Platform</li>
-              <li>✓ Custom UI/UX Design & Animations</li>
-              <li>✓ Guaranteed 90+ Lighthouse Speed</li>
-              <li>✓ Advanced Form Integrations</li>
-              <li>✓ 30 Days Post-Launch Support</li>
-            </ul>
-            <a href="#contact" class="btn btn-primary">Get Growth</a>
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex text-amber-400 mb-4 gap-1">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"The new website build is blazingly fast on mobile and doubled our conversion rate within weeks. Highly recommend their team!"</p>
+            </div>
+            <div class="border-t border-slate-800/80 pt-4">
+              <p class="font-bold text-white text-sm">Rohan Verma</p>
+              <p class="text-xs text-slate-500">Product Manager, AgriTech Solutions</p>
+            </div>
           </div>
 
-          <!-- Tier 3 -->
-          <div class="pricing-card">
-            <h3>Enterprise</h3>
-            <p class="price-description">Complex web applications & custom builds</p>
-            <div class="price">$6,999+ <span>/ project</span></div>
-            <ul class="features-list">
-              <li>✓ Full Custom Web Application</li>
-              <li>✓ Dedicated Architecture & Tech Stack</li>
-              <li>✓ API & Backend Integrations</li>
-              <li>✓ Dedicated Project Manager</li>
-              <li>✓ Priority Ongoing SLA</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex text-amber-400 mb-4 gap-1">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">"Clear communication, zero missed deadlines, and transparent reporting. They operate like an internal extension of our marketing team."</p>
+            </div>
+            <div class="border-t border-slate-800/80 pt-4">
+              <p class="font-bold text-white text-sm">Ananya Sharma</p>
+              <p class="text-xs text-slate-500">Growth Lead, HealthPulse</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT FORM SECTION (With Client-Side Validation) -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-wrapper">
-          <div class="contact-info">
-            <h2>Let's build something remarkable together.</h2>
-            <p>Ready to start your project? Fill out the form and our team will get back to you within 24 business hours.</p>
-            <div class="contact-meta">
-              <p>📍 Global / Remote-First Studio</p>
-              <p>✉️ hello@northpeakdigital.com</p>
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-20 bg-slate-950/60 border-y border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Simple, Fair Pricing</h2>
+          <p class="text-slate-400">Select the right tier to scale your online presence.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 flex flex-col justify-between card-hover">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Starter</h3>
+              <p class="text-xs text-slate-400 mb-6">Ideal for early-stage startups.</p>
+              <div class="text-3xl font-extrabold text-white mb-6">₹999 <span class="text-sm font-normal text-slate-400">/month</span></div>
+              <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Responsive Website</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Basic SEO Setup</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Standard Email Support</li>
+              </ul>
             </div>
+            <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-center transition-all border border-slate-700">Choose Plan</a>
           </div>
 
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="form-group">
-              <label for="fullName">Full Name *</label>
-              <input type="text" id="fullName" name="fullName" placeholder="e.g. Shreya Singh" required>
-              <span class="error-msg" id="nameError"></span>
+          <div class="p-8 rounded-2xl bg-[#0F1523] border-2 border-violet-500 relative flex flex-col justify-between shadow-2xl shadow-violet-950/40 card-hover">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[11px] font-extrabold bg-violet-600 text-white uppercase tracking-wider shadow-md">Most Popular</span>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Professional</h3>
+              <p class="text-xs text-slate-400 mb-6">For businesses ready for steady growth.</p>
+              <div class="text-3xl font-extrabold text-white mb-6">₹2,999 <span class="text-sm font-normal text-slate-400">/month</span></div>
+              <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Everything in Starter</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Social Media Management</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Advanced Performance Analytics</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Bi-weekly Growth Calls</li>
+              </ul>
             </div>
+            <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-center transition-all shadow-lg shadow-violet-600/30">Choose Plan</a>
+          </div>
 
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" name="email" placeholder="name@company.com" required>
-              <span class="error-msg" id="emailError"></span>
+          <div class="p-8 rounded-2xl bg-[#0F1523] border border-slate-800/80 flex flex-col justify-between card-hover">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Enterprise</h3>
+              <p class="text-xs text-slate-400 mb-6">Tailored architecture for scaling companies.</p>
+              <div class="text-3xl font-extrabold text-white mb-6">Custom Pricing</div>
+              <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Everything in Professional</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Dedicated Project Lead</li>
+                <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-violet-400"></i> Priority 24/7 Technical Support</li>
+              </ul>
             </div>
-
-            <div class="form-group">
-              <label for="service">Service Interested In *</label>
-              <select id="service" name="service" required>
-                <option value="">Select a service...</option>
-                <option value="web-dev">Custom Web Development</option>
-                <option value="ui-ux">UI/UX & Product Design</option>
-                <option value="performance">Performance & SEO Audit</option>
-                <option value="other">Other / Custom Request</option>
-              </select>
-              <span class="error-msg" id="serviceError"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Project Brief *</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell us about your project timeline and goals..." required></textarea>
-              <span class="error-msg" id="messageError"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
-            <div id="formSuccess" class="form-success" style="display: none;">
-              🎉 Thank you! Your message has been sent successfully.
-            </div>
-          </form>
+            <a href="#contact" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-center transition-all border border-slate-700">Choose Plan</a>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section id="contact" class="py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Start Your Growth Journey</h2>
+          <p class="text-slate-400">Have questions? Fill out the form below and we'll reply within 24 hours.</p>
+        </div>
+
+        <form id="contact-form" class="bg-[#0F1523] p-8 sm:p-10 rounded-2xl border border-slate-800/80 space-y-6 shadow-2xl" novalidate>
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name *</label>
+            <input type="text" id="name" name="name" aria-describedby="name-error" class="w-full px-4 py-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-violet-500 transition-colors text-sm" placeholder="e.g. Rahul Verma" />
+            <p id="name-error" class="text-rose-400 text-xs mt-2 hidden" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email Address *</label>
+            <input type="email" id="email" name="email" aria-describedby="email-error" class="w-full px-4 py-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-violet-500 transition-colors text-sm" placeholder="e.g. rahul@example.com" />
+            <p id="email-error" class="text-rose-400 text-xs mt-2 hidden" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">Phone Number <span class="text-slate-500 font-normal">(Optional)</span></label>
+            <input type="tel" id="phone" name="phone" aria-describedby="phone-error" class="w-full px-4 py-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-violet-500 transition-colors text-sm" placeholder="+91 98765 43210" />
+            <p id="phone-error" class="text-rose-400 text-xs mt-2 hidden" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message *</label>
+            <textarea id="message" name="message" rows="4" aria-describedby="message-error" class="w-full px-4 py-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 text-white placeholder:text-slate-600 focus:outline-none focus:border-violet-500 transition-colors text-sm" placeholder="Tell us about your project or growth goals..."></textarea>
+            <p id="message-error" class="text-rose-400 text-xs mt-2 hidden" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold transition-all shadow-lg shadow-violet-600/30 active:scale-[0.99] flex items-center justify-center">
+            Send Message
+          </button>
+
+          <div id="form-success" aria-live="polite" class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-medium text-center hidden transition-all duration-300">
+            ✓ Thank you! Your message has been sent successfully.
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- MANDATORY FOOTER (Digital Heroes Verification Link) -->
-  <footer class="footer">
-    <div class="container footer-content">
+  <footer class="border-t border-slate-800/80 bg-[#070A10] py-10 text-center text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
       <p>&copy; 2026 NorthPeak Digital. All rights reserved.</p>
-      <!-- MANDATORY CREDIT LINE REQUIREMENT -->
-      <p class="verification-credit">
-        Built for Digital Heroes Training Task — <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
+      <p>
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="text-violet-400 hover:underline font-medium">
+          Built for Digital Heroes Training Task
+        </a>
       </p>
     </div>
   </footer>
 
   <script src="script.js"></script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NorthPeak Digital — Premium Web Development & Digital Growth Engineering Agency.">
-  <title>NorthPeak Digital | Digital Growth Agency</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Google Fonts: Swap display for zero render blocking (Task B optimization) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="#" class="logo">NorthPeak<span>.</span></a>
-      <button class="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
-        <span class="hamburger"></span>
-      </button>
-      <nav class="nav-menu">
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#results" class="nav-link">Results</a>
-        <a href="#pricing" class="nav-link">Pricing</a>
-        <a href="#contact" class="btn btn-primary nav-btn">Get Started</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <span class="badge">Next-Gen Digital Agency</span>
-          <h1 class="hero-title">We build high-converting web products that scale.</h1>
-          <p class="hero-description">
-            NorthPeak Digital crafts bespoke, performance-first web platforms and conversion systems designed to turn traffic into sustainable business revenue.
-          </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Start Your Project</a>
-            <a href="#results" class="btn btn-secondary">Explore Our Results</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES SECTION (Grid of 6) -->
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">Expertise</span>
-          <h2>Our Core Capabilities</h2>
-          <p>End-to-end solutions designed for modern ambitious brands.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="icon-wrapper">💻</div>
-            <h3>Custom Web Apps</h3>
-            <p>Fast, scalable web platforms engineered with semantic code and modern reactive architecture.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">🎨</div>
-            <h3>UI/UX & Product Design</h3>
-            <p>Intuitive user experience journeys paired with high-polish glassmorphic and accessible UI design.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">⚡</div>
-            <h3>Performance Optimization</h3>
-            <p>Auditing and refactoring codebases to guarantee sub-second load times and 90+ Lighthouse scores.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">📈</div>
-            <h3>Conversion Rate Optimization</h3>
-            <p>Data-backed landing page layouts structured to maximize user retention and lead form completions.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">🛍️</div>
-            <h3>Custom E-Commerce</h3>
-            <p>Headless and tailored checkout experiences tailored for high-volume transactions and seamless checkout.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="icon-wrapper">🔍</div>
-            <h3>SEO & Technical Audits</h3>
-            <p>Structural search optimization prioritizing site speed, structured markup, and organic visibility.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESULTS / TESTIMONIALS SECTION -->
-    <section class="results" id="results">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">Impact</span>
-          <h2>Proven Client Results</h2>
-          <p>Don't take our word for it — see the metrics behind our builds.</p>
-        </div>
-
-        <div class="stats-banner">
-          <div class="stat-item">
-            <span class="stat-number">240%</span>
-            <span class="stat-label">Avg. Conversion Increase</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">&lt; 0.8s</span>
-            <span class="stat-label">Average Page Load Time</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">50+</span>
-            <span class="stat-label">Successful Deliveries</span>
-          </div>
-        </div>
-
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card">
-            <p>"NorthPeak overhauled our legacy portal into a high-speed web app. Our conversion rate jumped by 35% in month one."</p>
-            <cite>
-              <strong>Aarav Sharma</strong>
-              <span>Founder, UpajMarket</span>
-            </cite>
-          </blockquote>
-
-          <blockquote class="testimonial-card">
-            <p>"The code quality, performance speed, and attention to detail surpassed our expectations. Truly world-class engineers."</p>
-            <cite>
-              <strong>Ananya Verma</strong>
-              <span>Product Lead, HealX Tech</span>
-            </cite>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING SECTION (3 Tiers) -->
-    <section class="pricing" id="pricing">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">Investment</span>
-          <h2>Transparent Project Pricing</h2>
-          <p>Flexible engagement models tailored to your growth stage.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Tier 1 -->
-          <div class="pricing-card">
-            <h3>Starter</h3>
-            <p class="price-description">Ideal for single landing pages & MVPs</p>
-            <div class="price">$1,499 <span>/ project</span></div>
-            <ul class="features-list">
-              <li>✓ Single Page High-Converting Site</li>
-              <li>✓ 100% Mobile Responsive</li>
-              <li>✓ Client-Side Form Validation</li>
-              <li>✓ Basic SEO Package</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary">Get Starter</a>
-          </div>
-
-          <!-- Tier 2 (Highlighted) -->
-          <div class="pricing-card highlighted">
-            <div class="popular-badge">Most Popular</div>
-            <h3>Growth</h3>
-            <p class="price-description">Full web redesign for growing companies</p>
-            <div class="price">$3,499 <span>/ project</span></div>
-            <ul class="features-list">
-              <li>✓ Multi-Page Web Platform</li>
-              <li>✓ Custom UI/UX Design & Animations</li>
-              <li>✓ Guaranteed 90+ Lighthouse Speed</li>
-              <li>✓ Advanced Form Integrations</li>
-              <li>✓ 30 Days Post-Launch Support</li>
-            </ul>
-            <a href="#contact" class="btn btn-primary">Get Growth</a>
-          </div>
-
-          <!-- Tier 3 -->
-          <div class="pricing-card">
-            <h3>Enterprise</h3>
-            <p class="price-description">Complex web applications & custom builds</p>
-            <div class="price">$6,999+ <span>/ project</span></div>
-            <ul class="features-list">
-              <li>✓ Full Custom Web Application</li>
-              <li>✓ Dedicated Architecture & Tech Stack</li>
-              <li>✓ API & Backend Integrations</li>
-              <li>✓ Dedicated Project Manager</li>
-              <li>✓ Priority Ongoing SLA</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary">Contact Sales</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT FORM SECTION (With Client-Side Validation) -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-wrapper">
-          <div class="contact-info">
-            <h2>Let's build something remarkable together.</h2>
-            <p>Ready to start your project? Fill out the form and our team will get back to you within 24 business hours.</p>
-            <div class="contact-meta">
-              <p>📍 Global / Remote-First Studio</p>
-              <p>✉️ hello@northpeakdigital.com</p>
-            </div>
-          </div>
-
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="form-group">
-              <label for="fullName">Full Name *</label>
-              <input type="text" id="fullName" name="fullName" placeholder="e.g. Shreya Singh" required>
-              <span class="error-msg" id="nameError"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" name="email" placeholder="name@company.com" required>
-              <span class="error-msg" id="emailError"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="service">Service Interested In *</label>
-              <select id="service" name="service" required>
-                <option value="">Select a service...</option>
-                <option value="web-dev">Custom Web Development</option>
-                <option value="ui-ux">UI/UX & Product Design</option>
-                <option value="performance">Performance & SEO Audit</option>
-                <option value="other">Other / Custom Request</option>
-              </select>
-              <span class="error-msg" id="serviceError"></span>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Project Brief *</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell us about your project timeline and goals..." required></textarea>
-              <span class="error-msg" id="messageError"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
-            <div id="formSuccess" class="form-success" style="display: none;">
-              🎉 Thank you! Your message has been sent successfully.
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- MANDATORY FOOTER (Digital Heroes Verification Link) -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>&copy; 2026 NorthPeak Digital. All rights reserved.</p>
-      <!-- MANDATORY CREDIT LINE REQUIREMENT -->
-      <p class="verification-credit">
-        Built for Digital Heroes Training Task — <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
-      </p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
